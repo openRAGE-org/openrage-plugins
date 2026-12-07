@@ -68,6 +68,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
+name = "gta6-decompiler"
+version = "0.1.0"
+dependencies = [
+ "openrage-plugin-sdk",
+]
+
+[[package]]
 name = "gxt2-patch"
 version = "0.1.0"
 dependencies = [
@@ -205,13 +212,6 @@ checksum = "2bfe0f4c752e450fc2faf62654f1c134747922825d5b04ca717b8874f41a40c0"
 dependencies = [
  "proc-macro2",
  "syn",
-]
-
-[[package]]
-name = "probe"
-version = "0.1.0"
-dependencies = [
- "openrage-plugin-sdk",
 ]
 
 [[package]]

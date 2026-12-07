@@ -1,0 +1,21 @@
+# Runs the plugins of this repository in OpenRAGE's real host (wasmtime), the
+# way the app does. Built for the machine, so it stays out of the wasm
+# workspace:
+#
+#   cargo test --manifest-path host-tests/Cargo.toml
+#
+# It builds the plugins for wasm32-wasip2 first.
+[package]
+name = "host-tests"
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[dev-dependencies]
+anyhow = "1"
+# The host as OpenRAGE's develop branch has it: a change there that breaks
+# these plugins shows up here.
+openrage-plugins = { git = "https://github.com/Two-Play/openRAGE", branch = "develop" }

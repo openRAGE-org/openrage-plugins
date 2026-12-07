@@ -6,7 +6,7 @@ api = "0.3"
 description = "Shows Wavefront OBJ models in the 3D view, exports the game's models as OBJ with their textures (PNG) and replaces a model's meshes with an OBJ (GTA V Enhanced .ydr, vehicles and their parts .yft with their wheels, drawable dictionaries .ydd)."
 authors = ["OpenRAGE contributors"]
 license = "MIT OR Apache-2.0"
-homepage = "https://github.com/Two-Play/openrage"
+homepage = "https://github.com/openRAGE-org/openrage-plugins"
 wasm = "obj_tools.wasm"
 # Viewing and exporting read only the files you use them on; replacing a
 # model writes the new one into the mods folder (undo in History).

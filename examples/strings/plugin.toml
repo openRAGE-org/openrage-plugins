@@ -6,7 +6,7 @@ api = "0.3"
 description = "Shows the readable text in files OpenRAGE cannot display otherwise, and exports it."
 authors = ["OpenRAGE contributors"]
 license = "MIT OR Apache-2.0"
-homepage = "https://github.com/Two-Play/openrage"
+homepage = "https://github.com/openRAGE-org/openrage-plugins"
 wasm = "strings.wasm"
 
 # Works with every game and needs no permissions: it only looks at the file

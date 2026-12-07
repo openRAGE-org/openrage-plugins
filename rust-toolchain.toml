@@ -1,0 +1,7 @@
+# The Rust version the plugins are built and checked with (the same as OpenRAGE's).
+[toolchain]
+channel = "1.99.1"
+components = ["clippy", "rustfmt"]
+# Plugins are WebAssembly components.
+targets = ["wasm32-wasip2"]
+profile = "minimal"

@@ -1,0 +1,4 @@
+target/
+*.orp
+# The host tests follow OpenRAGE's develop branch: no pinned revision.
+host-tests/Cargo.lock

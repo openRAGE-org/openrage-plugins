@@ -7,7 +7,7 @@ api = "0.3"
 description = "A number converter (hex, decimal, binary, float bits, RAGE hashes) in its own window, and hex dumps of any file."
 authors = ["OpenRAGE contributors"]
 license = "MIT OR Apache-2.0"
-homepage = "https://github.com/Two-Play/openrage"
+homepage = "https://github.com/openRAGE-org/openrage-plugins"
 wasm = "hex_tools.wasm"
 
 # A tool: OpenRAGE draws a window with these fields (Tools menu) and shows

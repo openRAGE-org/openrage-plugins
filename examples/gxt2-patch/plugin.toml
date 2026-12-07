@@ -6,7 +6,7 @@ api = "0.3"
 description = "Applies an OpenIV text file (.oxt) to a GTA V text table (.gxt2): its lines replace or add entries, everything else stays."
 authors = ["OpenRAGE contributors"]
 license = "MIT OR Apache-2.0"
-homepage = "https://github.com/Two-Play/openrage"
+homepage = "https://github.com/openRAGE-org/openrage-plugins"
 wasm = "gxt2_patch.wasm"
 games = ["gta5"]
 # The patched table goes into the mods folder; History can undo it.
