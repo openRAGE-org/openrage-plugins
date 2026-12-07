@@ -59,6 +59,7 @@ fn plugin_dir() -> &'static Path {
             ("gxt2_patch", "examples/gxt2-patch"),
             ("obj_tools", "examples/obj-tools"),
             ("hex_tools", "examples/hex-tools"),
+            ("gta6_decompiler", "gta6-decompiler"),
         ] {
             let dir = out.join(id);
             std::fs::create_dir_all(&dir).unwrap();
@@ -237,14 +238,10 @@ fn tools_compute_their_window_from_the_fields() {
 #[test]
 fn every_plugin_is_a_valid_component() {
     let host = host();
-    for id in ["strings", "gxt2_patch", "obj_tools", "hex_tools"] {
+    for id in ["strings", "gxt2_patch", "obj_tools", "hex_tools", "gta6_decompiler"] {
         let wasm = plugin_dir().join(id).join(format!("{id}.wasm"));
         host.validate(&std::fs::read(wasm).unwrap()).unwrap();
     }
-    // The decompiler's `#script` extension needs a newer host than the one on
-    // OpenRAGE's develop branch; until then only its component is checked.
-    plugin_dir();
-    host.validate(&std::fs::read(built("gta6_decompiler")).unwrap()).unwrap();
 }
 
 #[test]
@@ -255,10 +252,29 @@ fn every_plugin_is_found_and_compiles() {
         ("gxt2-patch", &[Permission::WriteMods]),
         ("obj-tools", &[Permission::WriteMods]),
         ("hex-tools", &[]),
+        ("gta6-decompiler", &[Permission::ReadGame]),
     ]);
-    for id in ["strings", "gxt2-patch", "obj-tools", "hex-tools"] {
+    for id in ["strings", "gxt2-patch", "obj-tools", "hex-tools", "gta6-decompiler"] {
         let plugin = reg.get(id).unwrap_or_else(|| panic!("{id} found"));
         assert!(plugin.enabled(), "{id}");
         host.compile(plugin).unwrap();
     }
+}
+
+#[test]
+fn the_decompiler_takes_gta_vi_scripts() {
+    let host = host();
+    let reg = registry(&[("gta6-decompiler", &[Permission::ReadGame])]);
+    let plugin = reg.preview_for("x64/story000_script.rpf/main.#script", None).expect("a preview for .#script");
+    assert_eq!(plugin.manifest.id, "gta6-decompiler");
+    assert!(reg.preview_for("main.script", None).is_none(), "only GTA VI's `#script`");
+    let component = host.compile(plugin).unwrap();
+    let game: Arc<dyn GameFiles> = Arc::new(FakeGame);
+    let e = host.preview(plugin, &component, game.clone(), "main.#script", b"not a script").value.unwrap_err();
+    assert!(format!("{e:#}").contains("not a GTA VI script"), "{e:#}");
+    let (_, action) = reg.actions_for("main.#script", None)[0];
+    assert_eq!(action.id, "export");
+    let inputs = [Input { vpath: "main.#script".into(), data: b"junk".to_vec(), picked: false }];
+    let e = host.run_action(plugin, &component, game, "export", &inputs).value.unwrap_err();
+    assert!(format!("{e:#}").contains("no GTA VI script among the files"), "{e:#}");
 }

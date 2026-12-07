@@ -13,7 +13,7 @@ and the SDK to write your own. How to write one: **[Writing plugins](https://ope
 | `gta6-decompiler/` | GTA VI scripts (`.#script`) as C-like code |
 | `host-tests/` | runs the plugins in OpenRAGE's real host (not shipped) |
 
-OpenRAGE's release archives come with the examples built in.
+OpenRAGE's release archives come with the examples and the decompiler built in.
 
 ## Building
 
